@@ -1,5 +1,5 @@
 import React, { useState, useRef } from 'react'
-import { Search, SquarePen, Settings, LogOut, X, SlidersHorizontal, ShieldCheck, Keyboard } from 'lucide-react'
+import { Search, Edit3, Settings, LogOut, X, Sliders, ShieldCheck } from 'lucide-react'
 
 function TopBar({ user, onCompose, onShowSettings, onLogout, searchQuery, onSearchChange }) {
   const [showProfile, setShowProfile] = useState(false)
@@ -45,7 +45,7 @@ function TopBar({ user, onCompose, onShowSettings, onLogout, searchQuery, onSear
                 className="p-1.5 rounded-full text-gray-500 hover:text-gray-900 hover:bg-gray-100 transition cursor-pointer"
                 title="Search filters"
               >
-                <SlidersHorizontal className="w-3.5 h-3.5" />
+                <Sliders className="w-3.5 h-3.5" />
               </button>
             </div>
           </div>
@@ -68,7 +68,7 @@ function TopBar({ user, onCompose, onShowSettings, onLogout, searchQuery, onSear
             onClick={onCompose}
             className="inline-flex items-center gap-2 bg-[#1d4ed8] hover:bg-[#2563eb] text-white text-[13px] font-semibold px-4 py-2 rounded-full transition cursor-pointer"
           >
-            <SquarePen className="w-4 h-4" />
+            <Edit3 className="w-4 h-4" />
             <span>Compose</span>
           </button>
 

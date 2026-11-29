@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { Pencil, Inbox, Send, Star, Trash2, MoreHorizontal, Bell, Settings, Users, Shield, Wallet, FileText, LogOut, ChevronDown, Mail, Archive, AlertOctagon, Contact } from 'lucide-react'
+import { Pencil, Inbox, Send, Star, Trash2, MoreHorizontal, Bell, Settings, Users, Shield, Wallet, FileText, LogOut, ChevronDown, Mail } from 'lucide-react'
 
 function Sidebar({
   onCompose,
