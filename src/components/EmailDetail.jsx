@@ -212,7 +212,7 @@ function EmailDetail({ email, viewType, onClose, onRefresh, onReply, onForward, 
     const displayedPeople = filterPeople(peopleTab === 'who-you-know' ? whoYouKnowPeople : allPeople)
 
     return (
-      <div className="flex-1 flex flex-col bg-white overflow-y-auto">
+      <div className="flex-1 flex flex-col bg-white rounded-2xl border border-[#e5e7eb] shadow-[0_1px_2px_rgba(15,23,42,0.03),0_1px_3px_rgba(15,23,42,0.02)] overflow-y-auto">
         <div className="p-5 border-b border-gray-100">
           <h2 className="text-base font-semibold text-gray-900 mb-3">Find People on Pmail</h2>
           <div className="relative">
@@ -335,7 +335,7 @@ function EmailDetail({ email, viewType, onClose, onRefresh, onReply, onForward, 
   // ── Empty state ───────────────────────────────────────────────────────────
   if (!email) {
     return (
-      <div className="flex-1 flex items-center justify-center bg-white">
+      <div className="flex-1 flex items-center justify-center bg-white rounded-2xl border border-[#e5e7eb] shadow-[0_1px_2px_rgba(15,23,42,0.03),0_1px_3px_rgba(15,23,42,0.02)]">
         <div className="text-center">
           <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-3">
             <User className="w-8 h-8 text-gray-300" />
@@ -358,7 +358,7 @@ function EmailDetail({ email, viewType, onClose, onRefresh, onReply, onForward, 
     const country = email.sender?.country || email.additionalInfo?.country || ''
 
     return (
-      <div className="flex-1 flex flex-col bg-white">
+      <div className="flex-1 flex flex-col bg-white rounded-2xl border border-[#e5e7eb] shadow-[0_1px_2px_rgba(15,23,42,0.03),0_1px_3px_rgba(15,23,42,0.02)]">
         <div className="p-5 border-b border-gray-100">
           <div className="flex items-center justify-between mb-3">
             <div className="flex items-center gap-3 flex-1">
@@ -480,7 +480,7 @@ function EmailDetail({ email, viewType, onClose, onRefresh, onReply, onForward, 
 
   // ── Full email / thread view ──────────────────────────────────────────────
   return (
-    <div className="flex-1 flex flex-col overflow-hidden" style={{ background: '#ffffff' }}>
+    <div className="flex-1 flex flex-col overflow-hidden bg-white rounded-2xl border border-[#e5e7eb] shadow-[0_1px_2px_rgba(15,23,42,0.03),0_1px_3px_rgba(15,23,42,0.02)]">
 
       {/* Subject header */}
       <div className="px-6 pt-5 pb-3 border-b border-gray-100 flex items-start justify-between gap-4">
@@ -682,7 +682,7 @@ function EmailDetail({ email, viewType, onClose, onRefresh, onReply, onForward, 
           }}
         />
       ) : (
-        <div className="border-t border-gray-100 px-4 py-3 flex items-center gap-2" style={{ background: '#ffffff' }}>
+        <div className="border-t border-[#e5e7eb] px-4 py-3 flex items-center gap-2 bg-white">
           <button
             onClick={() => setReplyMode('reply')}
             className="flex items-center gap-2 px-4 py-2 border border-gray-200 rounded-full text-sm text-gray-700 hover:bg-gray-50 hover:border-gray-300 transition-all shadow-sm"

@@ -185,10 +185,23 @@ function App() {
   const draftCount = draftEmails.length
 
   return (
-    <div className="flex h-screen" style={{ background: '#f6f8fc' }}>
+    <div className="flex flex-col h-screen overflow-hidden" style={{ background: '#f3f4f6' }}>
 
-      {/* Sidebar — full height on the left */}
-      <Sidebar
+      {/* Top bar spans full width */}
+      <TopBar
+        user={user}
+        onCompose={() => setShowCompose(true)}
+        onShowSettings={() => setShowSettings(true)}
+        onLogout={handleLogout}
+        searchQuery={globalSearch}
+        onSearchChange={setGlobalSearch}
+      />
+
+      {/* Main workspace: sidebar + list + detail */}
+      <div className="flex flex-1 overflow-hidden px-3 sm:px-5 pb-4 gap-3.5 items-stretch">
+
+        {/* Sidebar */}
+        <Sidebar
         onCompose={() => setShowCompose(true)}
         onShowKnoccRequests={() => {
           setCurrentView('knocc-requests')
@@ -211,23 +224,10 @@ function App() {
         draftCount={draftCount}
         user={user}
         onLogout={handleLogout}
-      />
-
-      {/* Right side: TopBar on top, then EmailList + EmailDetail below */}
-      <div className="flex-1 flex flex-col overflow-hidden">
-
-        {/* Top bar — only over the right two columns */}
-        <TopBar
-          user={user}
-          onCompose={() => setShowCompose(true)}
-          onShowSettings={() => setShowSettings(true)}
-          onLogout={handleLogout}
-          searchQuery={globalSearch}
-          onSearchChange={setGlobalSearch}
         />
 
         {/* Email list + detail */}
-        <div className="flex flex-1 overflow-hidden">
+        <div className="flex flex-1 overflow-hidden gap-3.5">
           <EmailList
             emails={getDisplayEmails()}
             selectedEmail={selectedEmail}
@@ -299,6 +299,7 @@ function App() {
             }}
           />
         </div>
+
       </div>
 
       {showCompose && (

@@ -88,8 +88,7 @@ function EmailList({
     return threads.filter((t) => !t._hasUnread)
   }, [threads, readFilter, isEmailView])
 
-  const allSelected =
-    visibleThreads.length > 0 && visibleThreads.every((e) => selectedIds.has(e.id))
+  const allSelected = visibleThreads.length > 0 && visibleThreads.every((e) => selectedIds.has(e.id))
   const someSelected = selectedIds.size > 0
 
   const toggleSelectAll = () => {
@@ -173,69 +172,68 @@ function EmailList({
   }
 
   return (
-    <div className="w-80 flex-shrink-0 flex flex-col bg-white border-r border-[#E5E7EB]">
+    <div className="w-[360px] shrink-0 bg-white rounded-2xl border border-[#e5e7eb] shadow-[0_1px_2px_rgba(15,23,42,0.03),0_1px_3px_rgba(15,23,42,0.02)] flex flex-col overflow-hidden self-stretch">
 
-      {/* ── Tabs header ── */}
-      <div className="h-12 flex items-center px-4 border-b border-[#E5E7EB] gap-1">
+      {/* Tabs header */}
+      <div className="px-4 pt-3 border-b border-[#e5e7eb] flex items-center justify-between">
         {!isRequestView ? (
           <>
-            <div className="flex items-stretch h-full flex-1 gap-1">
+            <div className="flex items-center gap-6">
               {[
                 { id: 'inbox', label: 'Inbox', badge: unreadCount },
-                { id: 'sent',  label: 'Sent'  },
+                { id: 'sent',  label: 'Sent' },
               ].map(({ id, label, badge }) => {
                 const active = inboxTab === id
                 return (
                   <button
                     key={id}
                     onClick={() => handleTabChange(id)}
-                    className={`flex items-center gap-1.5 px-3 text-sm border-b-2 transition-colors ${
-                      active
-                        ? 'font-semibold text-[#202124] border-[#2563EB]'
-                        : 'font-medium text-[#707782] border-transparent hover:text-[#202124] hover:bg-[#F5F7FA]'
+                    className={`relative pb-2.5 text-[13px] transition cursor-pointer ${
+                      active ? 'font-semibold text-[#1d4ed8]' : 'font-medium text-gray-500 hover:text-gray-900'
                     }`}
                   >
-                    {label}
-                    {badge > 0 && (
-                      <span className={`text-xs font-bold ${active ? 'text-[#2563EB]' : 'text-[#707782]'}`}>
-                        {badge}
-                      </span>
-                    )}
+                    <span className="flex items-center gap-1.5">
+                      {label}
+                      {badge > 0 && (
+                        <span className={`text-xs font-bold ${active ? 'text-[#1d4ed8]' : 'text-gray-400'}`}>{badge}</span>
+                      )}
+                    </span>
+                    {active && <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#1d4ed8] rounded-full" />}
                   </button>
                 )
               })}
             </div>
-            <div className="flex items-center gap-0.5 ml-auto relative">
-              <button onClick={onRefresh} className="p-1.5 hover:bg-[#F5F7FA] rounded-full transition-colors" title="Refresh">
-                <RefreshCw className="w-3.5 h-3.5 text-[#707782]" />
+            <div className="flex items-center gap-1 pb-2 relative">
+              <button onClick={onRefresh} className="p-1.5 rounded-lg text-gray-500 hover:text-gray-900 hover:bg-gray-100 transition cursor-pointer" title="Refresh">
+                <RefreshCw className="w-3.5 h-3.5" />
               </button>
               <button
                 ref={filterBtnRef}
                 onClick={() => setShowFilterMenu(v => !v)}
-                className={`p-1.5 hover:bg-[#F5F7FA] rounded-full transition-colors ${readFilter !== 'all' ? 'bg-blue-50' : ''}`}
+                className={`p-1.5 rounded-lg transition cursor-pointer ${readFilter !== 'all' ? 'bg-[#eff6ff] text-[#1d4ed8]' : 'text-gray-500 hover:text-gray-900 hover:bg-gray-100'}`}
                 title="Filter"
               >
-                <Filter className={`w-3.5 h-3.5 ${readFilter !== 'all' ? 'text-[#2563EB]' : 'text-[#707782]'}`} />
+                <Filter className="w-3.5 h-3.5" />
               </button>
               {showFilterMenu && (
                 <div
                   ref={filterMenuRef}
-                  className="absolute right-0 top-full mt-1 w-44 bg-white rounded-xl shadow-lg border border-[#E5E7EB] z-50 py-1 overflow-hidden"
+                  className="absolute right-0 top-full mt-1 w-44 bg-white rounded-xl shadow-lg border border-[#e5e7eb] z-50 py-1 overflow-hidden"
                 >
-                  <p className="px-3 py-1.5 text-[10px] font-semibold text-[#707782] uppercase tracking-wider">Filter by</p>
+                  <p className="px-3 py-1.5 text-[10px] font-semibold text-gray-400 uppercase tracking-wider">Filter by</p>
                   {filterOptions.map(opt => (
                     <button
                       key={opt.value}
                       onClick={() => { setReadFilter(opt.value); setShowFilterMenu(false) }}
-                      className={`w-full flex items-center justify-between px-3 py-2 text-sm transition-colors hover:bg-[#F5F7FA] ${
-                        readFilter === opt.value ? 'text-[#2563EB] font-semibold' : 'text-[#202124]'
+                      className={`w-full flex items-center justify-between px-3 py-2 text-sm transition hover:bg-gray-50 ${
+                        readFilter === opt.value ? 'text-[#1d4ed8] font-semibold' : 'text-gray-700'
                       }`}
                     >
                       <div>
                         <p className="leading-tight">{opt.label}</p>
-                        <p className="text-[10px] text-[#707782] font-normal">{opt.desc}</p>
+                        <p className="text-[10px] text-gray-400 font-normal">{opt.desc}</p>
                       </div>
-                      {readFilter === opt.value && <Check className="w-3.5 h-3.5 text-[#2563EB] flex-shrink-0" />}
+                      {readFilter === opt.value && <Check className="w-3.5 h-3.5 text-[#1d4ed8] shrink-0" />}
                     </button>
                   ))}
                 </div>
@@ -243,20 +241,18 @@ function EmailList({
             </div>
           </>
         ) : (
-          <div className="flex items-center justify-between w-full">
-            <h2 className="text-sm font-semibold text-[#202124]">Knocc Requests</h2>
+          <div className="flex items-center justify-between w-full pb-2.5">
+            <h2 className="text-[13px] font-semibold text-gray-900">Knocc Requests</h2>
             <div className="flex items-center gap-1">
-              {[['pryro', 'purple'], ['paid', 'green'], ['all', 'blue']].map(([tab]) => (
+              {[['all', ''], ['paid', 'bg-green-500'], ['pryro', 'bg-purple-500']].map(([tab, dot]) => (
                 <button
                   key={tab}
                   onClick={() => handleKnoccTabChange(tab)}
-                  className={`px-2.5 py-1 rounded-full text-xs font-semibold transition-all flex items-center gap-1 ${
-                    knoccTab === tab ? 'bg-[#2563EB] text-white' : 'text-[#707782] hover:bg-[#F5F7FA]'
+                  className={`px-2.5 py-1 rounded-full text-xs font-semibold transition cursor-pointer flex items-center gap-1 ${
+                    knoccTab === tab ? 'bg-[#1d4ed8] text-white' : 'text-gray-500 hover:bg-gray-100'
                   }`}
                 >
-                  {tab !== 'all' && (
-                    <div className={`w-2 h-2 ${tab === 'pryro' ? 'bg-purple-500' : 'bg-green-500'} rounded-full`} />
-                  )}
+                  {dot && <div className={`w-2 h-2 ${dot} rounded-full`} />}
                   {tab.charAt(0).toUpperCase() + tab.slice(1)}
                 </button>
               ))}
@@ -265,75 +261,76 @@ function EmailList({
         )}
       </div>
 
-      {/* ── Filter + select bar ── */}
+      {/* Bulk select + pill filters */}
       {isEmailView && (
-        <div className="px-4 py-2 flex items-center gap-2 border-b border-[#E5E7EB]/70 bg-white">
-          <input
-            type="checkbox"
-            checked={allSelected}
-            onChange={toggleSelectAll}
-            className="w-3.5 h-3.5 rounded border-gray-300 accent-[#2563EB] cursor-pointer"
-          />
-          <div className="flex items-center gap-0.5">
-            {['all', 'read', 'unread'].map((f) => (
-              <button
-                key={f}
-                onClick={() => setReadFilter(f)}
-                className={`px-2.5 py-0.5 text-xs font-medium rounded-full transition-colors ${
-                  readFilter === f
-                    ? 'bg-[#2563EB] text-white font-semibold'
-                    : 'text-[#707782] hover:bg-[#F5F7FA]'
-                }`}
-              >
-                {f.charAt(0).toUpperCase() + f.slice(1)}
-              </button>
-            ))}
+        <div className="px-4 py-2.5 border-b border-[#e5e7eb] flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2.5">
+            <input
+              type="checkbox"
+              checked={allSelected}
+              onChange={toggleSelectAll}
+              className="w-3.5 h-3.5 rounded border-gray-300 accent-[#1d4ed8] cursor-pointer"
+            />
+            {someSelected ? (
+              <div className="flex items-center gap-1.5">
+                <span className="text-xs text-gray-500">{selectedIds.size} selected</span>
+                <button
+                  onClick={handleDeleteSelected}
+                  className="flex items-center gap-1 px-2 py-0.5 bg-red-500 hover:bg-red-600 text-white text-[11px] font-semibold rounded-full transition cursor-pointer"
+                >
+                  <Trash2 className="w-3 h-3" /> Delete
+                </button>
+                <button onClick={clearSelection} className="p-0.5 hover:bg-gray-100 rounded-full cursor-pointer">
+                  <X className="w-3 h-3 text-gray-400" />
+                </button>
+              </div>
+            ) : (
+              <div className="flex items-center gap-1.5">
+                {['all', 'read', 'unread'].map((f) => (
+                  <button
+                    key={f}
+                    onClick={() => setReadFilter(f)}
+                    className={`px-3 py-1 rounded-full text-xs font-medium transition cursor-pointer ${
+                      readFilter === f
+                        ? 'bg-[#1d4ed8] text-white font-semibold'
+                        : 'text-gray-600 hover:bg-gray-100'
+                    }`}
+                  >
+                    {f.charAt(0).toUpperCase() + f.slice(1)}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
-          {someSelected && (
-            <div className="flex items-center gap-1.5 ml-auto">
-              <span className="text-xs text-[#707782]">{selectedIds.size} selected</span>
-              <button
-                onClick={handleDeleteSelected}
-                className="flex items-center gap-1 px-2 py-0.5 bg-red-500 hover:bg-red-600 text-white text-xs font-semibold rounded-full transition-colors"
-              >
-                <Trash2 className="w-3 h-3" /> Delete
-              </button>
-              <button onClick={clearSelection} className="p-0.5 hover:bg-[#F5F7FA] rounded-full">
-                <X className="w-3 h-3 text-[#707782]" />
-              </button>
-            </div>
-          )}
         </div>
       )}
 
-      {/* ── List ── */}
-      <div className="flex-1 overflow-y-auto">
+      {/* List */}
+      <div className="flex-1 overflow-y-auto px-2.5 pb-3">
 
         {/* Contacts / Blocked */}
         {(viewType === 'contacts' || viewType === 'blocked') && (
           filteredEmails.length === 0 ? (
-            <p className="text-sm text-[#707782] text-center py-10">
+            <p className="text-xs text-gray-400 text-center py-10">
               {searchQuery ? 'No results found' : viewType === 'contacts' ? 'No approved contacts' : 'No blocked users'}
             </p>
           ) : filteredEmails.map((person) => (
             <div
               key={person.id}
               onClick={() => onSelectEmail(person)}
-              className={`flex items-center gap-3 px-4 py-3 cursor-pointer transition-colors border-b border-[#E5E7EB] ${
-                selectedEmail?.id === person.id
-                  ? 'bg-[#EAF2FF]'
-                  : 'hover:bg-[#F5F7FA]'
+              className={`flex items-center gap-3 px-3 py-2.5 rounded-xl cursor-pointer transition border border-transparent mt-1 ${
+                selectedEmail?.id === person.id ? 'bg-[#eff6ff]/80 border-[#dbeafe]' : 'hover:bg-gray-50'
               }`}
             >
-              <div className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 text-white text-xs font-bold ${getAvatarColor(person.name || person.email)}`}>
+              <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 text-white text-xs font-bold ${getAvatarColor(person.name || person.email)}`}>
                 {getInitials(person.name || person.email || '?')}
               </div>
               <div className="flex-1 min-w-0">
-                <p className="text-sm font-semibold text-[#202124] truncate">{person.name || 'Unknown'}</p>
-                <p className="text-xs text-[#707782] truncate">{person.email}</p>
+                <p className="text-[13px] font-semibold text-gray-900 truncate">{person.name || 'Unknown'}</p>
+                <p className="text-xs text-gray-500 truncate">{person.email}</p>
               </div>
               {viewType === 'blocked' && <span className="text-xs text-red-500">Blocked</span>}
-              {viewType === 'contacts' && person.verified && <span className="text-xs text-[#2563EB]">✓</span>}
+              {viewType === 'contacts' && person.verified && <span className="text-xs text-[#1d4ed8]">✓</span>}
             </div>
           ))
         )}
@@ -341,7 +338,7 @@ function EmailList({
         {/* Knocc requests */}
         {isRequestView && (
           filteredEmails.length === 0 ? (
-            <p className="text-sm text-[#707782] text-center py-10">
+            <p className="text-xs text-gray-400 text-center py-10">
               {searchQuery ? 'No results found' : 'No requests'}
             </p>
           ) : filteredEmails.map((email) => {
@@ -354,23 +351,24 @@ function EmailList({
               <div
                 key={email.id}
                 onClick={() => onSelectEmail(email)}
-                className={`flex items-start gap-3 px-4 py-3 cursor-pointer transition-colors border-b border-[#E5E7EB] ${
-                  active ? 'bg-[#EAF2FF]' : 'hover:bg-[#F5F7FA]'
+                className={`relative flex items-start gap-2.5 px-3 py-2.5 rounded-xl cursor-pointer transition border mt-1 ${
+                  active ? 'bg-[#eff6ff]/80 border-[#dbeafe]' : 'border-transparent hover:bg-gray-50'
                 }`}
               >
-                <div className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5 text-xs font-bold text-white ${getAvatarColor(senderName)}`}>
+                {active && <span className="absolute left-0 top-2.5 bottom-2.5 w-[3px] rounded-r-full bg-[#1d4ed8]" />}
+                <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold text-white ${getAvatarColor(senderName)}`}>
                   {getInitials(senderName)}
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between mb-0.5">
-                    <span className="text-sm font-bold text-[#202124] truncate">{senderName}</span>
-                    <span className="text-xs text-[#707782] flex-shrink-0 ml-2">
+                    <span className="text-[13px] font-bold text-gray-900 truncate">{senderName}</span>
+                    <span className="text-[11px] text-gray-400 shrink-0 ml-2">
                       {email.sentAt
                         ? new Date(email.sentAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })
                         : email.timestamp}
                     </span>
                   </div>
-                  <p className="text-xs text-[#707782] truncate">Reason: {email.reason || ''}</p>
+                  <p className="text-xs text-gray-500 truncate">Reason: {email.reason || ''}</p>
                   {email.status?.toLowerCase() === 'pending' && (
                     <span className="inline-flex items-center gap-1 text-xs text-amber-600 font-semibold mt-0.5">
                       <Clock className="w-3 h-3" /> Pending
@@ -385,7 +383,7 @@ function EmailList({
         {/* Email threads */}
         {isEmailView && (
           visibleThreads.length === 0 ? (
-            <p className="text-sm text-[#707782] text-center py-10">
+            <p className="text-xs text-gray-400 text-center py-10">
               {searchQuery ? 'No results found' : 'No emails'}
             </p>
           ) : (() => {
@@ -399,11 +397,9 @@ function EmailList({
 
             return groupOrder.map((label) => (
               <div key={label}>
-                {/* Section label */}
-                <div className="px-5 pt-4 pb-1">
-                  <span className="text-[10px] font-semibold tracking-widest text-[#707782] uppercase">
-                    {label}
-                  </span>
+                <div className="px-1 pt-3 pb-1.5 flex items-center justify-between">
+                  <span className="text-[11px] font-semibold tracking-wider text-gray-400 uppercase">{label}</span>
+                  <span className="tabular-nums text-[11px] text-gray-400">{groupMap[label].length}</span>
                 </div>
 
                 {groupMap[label].map((thread) => {
@@ -428,68 +424,63 @@ function EmailList({
                     <div
                       key={thread.id}
                       onClick={() => onSelectEmail(thread)}
-                      className={`flex items-center gap-3 px-4 py-2.5 cursor-pointer transition-all group border-b border-[#E5E7EB] ${
+                      className={`relative flex items-start gap-2.5 px-3 py-2.5 rounded-xl cursor-pointer transition group border mb-1 ${
                         active
-                          ? 'bg-[#E2E5EA] rounded-r-2xl border-l-2 border-l-[#2563EB]'
+                          ? 'bg-[#eff6ff]/80 border-[#dbeafe]'
                           : isChecked
-                          ? 'bg-blue-50/50'
-                          : 'hover:bg-[#F5F7FA]'
+                          ? 'bg-blue-50/50 border-transparent'
+                          : 'border-transparent hover:bg-gray-50'
                       }`}
                     >
+                      {active && <span className="absolute left-0 top-2.5 bottom-2.5 w-[3px] rounded-r-full bg-[#1d4ed8]" />}
+
                       {/* Checkbox */}
-                      <div className="flex-shrink-0 w-4" onClick={(e) => toggleSelect(e, thread.id)}>
+                      <div className="shrink-0 w-3.5 mt-2.5" onClick={(e) => toggleSelect(e, thread.id)}>
                         <input
                           type="checkbox"
                           checked={isChecked}
                           onChange={() => {}}
-                          className="w-3.5 h-3.5 rounded border-gray-300 accent-[#2563EB] cursor-pointer opacity-0 group-hover:opacity-100 transition-opacity"
+                          className="w-3.5 h-3.5 rounded border-gray-300 accent-[#1d4ed8] cursor-pointer opacity-0 group-hover:opacity-100 transition-opacity"
                         />
                       </div>
 
                       {/* Avatar */}
-                      <div className={`w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 text-white text-xs font-bold ${getAvatarColor(displayName)}`}>
+                      <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 text-white text-xs font-bold mt-0.5 ${getAvatarColor(displayName)}`}>
                         {getInitials(displayName)}
                       </div>
 
                       {/* Content */}
                       <div className="flex-1 min-w-0">
-                        {/* Row 1: name + date */}
-                        <div className="flex items-center justify-between mb-0.5">
-                          <div className="flex items-center gap-1.5 min-w-0 flex-1 mr-2">
-                            <span className={`text-sm truncate ${isUnread ? 'font-bold text-[#202124]' : 'font-medium text-[#202124]'}`}>
+                        <div className="flex items-center justify-between gap-2 mb-0.5">
+                          <div className="flex items-center gap-1.5 min-w-0 flex-1">
+                            <span className={`text-[13px] truncate ${isUnread ? 'font-bold text-gray-900' : 'font-semibold text-gray-800'}`}>
                               {displayName}
                             </span>
                             {count > 1 && (
-                              <span className="flex-shrink-0 text-xs font-semibold text-[#707782]">{count}</span>
+                              <span className="shrink-0 text-xs font-semibold text-gray-400">{count}</span>
                             )}
                           </div>
-                          <span className={`text-xs flex-shrink-0 whitespace-nowrap ${isUnread ? 'font-semibold text-[#202124]' : 'text-[#707782]'}`}>
+                          <span className={`tabular-nums text-[11px] shrink-0 ${isUnread ? 'font-semibold text-gray-900' : 'text-gray-400'}`}>
                             {thread.sentAt
                               ? new Date(thread.sentAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })
                               : thread.timestamp}
                           </span>
                         </div>
-                        {/* Row 2: subject + unread dot */}
+
                         <div className="flex items-center gap-1.5 mb-0.5">
-                          {isUnread && (
-                            <div className="w-1.5 h-1.5 bg-[#2563EB] rounded-full flex-shrink-0" />
-                          )}
-                          <p className={`text-xs truncate ${isUnread ? 'font-semibold text-[#202124]' : 'text-[#202124]'}`}>
+                          {isUnread && <div className="w-1.5 h-1.5 bg-[#1d4ed8] rounded-full shrink-0" />}
+                          <p className={`text-xs truncate ${isUnread ? 'font-semibold text-gray-900' : 'text-gray-700'}`}>
                             {subjectText}
                           </p>
                           {thread.inboundRequest?.status === 'PAID' && (
-                            <span className="flex-shrink-0 text-[10px] font-semibold bg-orange-100 text-orange-700 px-1.5 py-0.5 rounded-full">
-                              Decide
-                            </span>
+                            <span className="shrink-0 text-[10px] font-semibold bg-orange-100 text-orange-700 px-1.5 py-0.5 rounded-full">Decide</span>
                           )}
                           {thread.inboundRequest?.status === 'ACCEPTED' && (
-                            <span className="flex-shrink-0 text-[10px] font-semibold bg-green-100 text-green-700 px-1.5 py-0.5 rounded-full">
-                              Accepted
-                            </span>
+                            <span className="shrink-0 text-[10px] font-semibold bg-green-100 text-green-700 px-1.5 py-0.5 rounded-full">Accepted</span>
                           )}
                         </div>
-                        {/* Row 3: preview */}
-                        <p className="text-xs text-[#707782] truncate">{previewText}</p>
+
+                        <p className="text-xs text-gray-500 truncate">{previewText}</p>
                       </div>
                     </div>
                   )

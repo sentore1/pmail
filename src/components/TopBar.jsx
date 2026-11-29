@@ -1,101 +1,125 @@
-import React, { useState, useRef, useEffect } from 'react'
-import { Search, Edit3, Settings, LogOut, X } from 'lucide-react'
+import React, { useState, useRef } from 'react'
+import { Search, SquarePen, Settings, LogOut, X, SlidersHorizontal, ShieldCheck, Keyboard } from 'lucide-react'
 
 function TopBar({ user, onCompose, onShowSettings, onLogout, searchQuery, onSearchChange }) {
   const [showProfile, setShowProfile] = useState(false)
-  const [searchFocused, setSearchFocused] = useState(false)
+  const [showFilterPopover, setShowFilterPopover] = useState(false)
   const inputRef = useRef(null)
 
   return (
-    <div
-      className="h-14 flex items-center px-4 gap-3 flex-shrink-0 border-b border-[#E5E7EB]"
-      style={{ background: '#ffffff' }}
-    >
-      {/* Search — pill-shaped, left-aligned, grows on focus */}
-      <div className={`flex items-center transition-all duration-200 ${searchFocused ? 'w-80' : 'w-64'}`}>
-        <div
-          className={`relative w-full flex items-center rounded-full border transition-all ${
-            searchFocused
-              ? 'bg-white border-blue-400 shadow-md'
-              : 'bg-[#F1F3F6] border-transparent hover:bg-[#E8EAED]'
-          }`}
-        >
-          <Search className="absolute left-3.5 w-4 h-4 text-[#707782] pointer-events-none" />
-          <input
-            ref={inputRef}
-            type="text"
-            placeholder="Search in mail"
-            value={searchQuery}
-            onChange={e => onSearchChange(e.target.value)}
-            onFocus={() => setSearchFocused(true)}
-            onBlur={() => setSearchFocused(false)}
-            className="w-full pl-10 pr-9 py-2 bg-transparent text-sm text-[#202124] focus:outline-none placeholder-[#707782] rounded-full"
-          />
-          {searchQuery && (
-            <button
-              onMouseDown={e => { e.preventDefault(); onSearchChange('') }}
-              className="absolute right-3 p-0.5 hover:bg-gray-200 rounded-full"
-            >
-              <X className="w-3.5 h-3.5 text-[#707782]" />
-            </button>
+    <div className="sticky top-0 z-20 px-3 sm:px-5 pt-3 pb-2" style={{ background: '#f3f4f6' }}>
+      <div className="bg-white rounded-2xl border border-[#e5e7eb] shadow-[0_1px_2px_rgba(15,23,42,0.03),0_1px_3px_rgba(15,23,42,0.02)] px-3 sm:px-4 py-2 flex items-center justify-between gap-3">
+
+        {/* Left: logo wordmark */}
+        <div className="flex items-center gap-2 shrink-0">
+          <span className="bg-[#1d4ed8] text-white font-bold text-xs tracking-tight px-2.5 py-1 rounded-lg">pryro</span>
+          <span className="text-[16px] font-semibold tracking-tight text-gray-900">Pmail</span>
+        </div>
+
+        {/* Center: search */}
+        <div className="relative flex-1 max-w-xl">
+          <div className="relative flex items-center">
+            <Search className="w-4 h-4 text-gray-400 absolute left-3.5 pointer-events-none" />
+            <input
+              ref={inputRef}
+              type="text"
+              placeholder="Search in mail"
+              value={searchQuery}
+              onChange={e => onSearchChange(e.target.value)}
+              className="w-full bg-[#f3f4f6]/80 hover:bg-[#f3f4f6] focus:bg-white text-[13px] text-gray-900 placeholder-gray-500 pl-9 pr-24 py-2 rounded-full border border-transparent focus:border-[#2563eb] focus:outline-none transition"
+            />
+            <div className="absolute right-2 flex items-center gap-1">
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => onSearchChange('')}
+                  className="p-1 rounded-full text-gray-400 hover:text-gray-700 hover:bg-gray-200/70 transition cursor-pointer"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              )}
+              <kbd className="hidden md:inline-flex items-center px-1.5 py-0.5 text-[10px] font-medium text-gray-400 bg-white border border-[#e5e7eb] rounded-md">/</kbd>
+              <button
+                type="button"
+                onClick={() => setShowFilterPopover(v => !v)}
+                className="p-1.5 rounded-full text-gray-500 hover:text-gray-900 hover:bg-gray-100 transition cursor-pointer"
+                title="Search filters"
+              >
+                <SlidersHorizontal className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          </div>
+
+          {/* Filter popover */}
+          {showFilterPopover && (
+            <div className="absolute left-0 right-0 mt-1.5 bg-white rounded-2xl border border-[#e5e7eb] shadow-lg p-3.5 z-30">
+              <div className="flex items-center justify-between mb-2.5">
+                <span className="text-xs font-semibold text-gray-700">Filter mail</span>
+                <button onClick={() => { onSearchChange(''); setShowFilterPopover(false) }} className="text-[11px] font-medium text-[#1d4ed8] hover:underline cursor-pointer">Reset</button>
+              </div>
+              <p className="text-[11px] text-gray-400">Type in the search bar to filter messages by sender, subject, or content.</p>
+            </div>
           )}
         </div>
-      </div>
 
-      {/* Spacer */}
-      <div className="flex-1" />
+        {/* Right: compose + avatar */}
+        <div className="relative flex items-center gap-2.5 shrink-0">
+          <button
+            onClick={onCompose}
+            className="inline-flex items-center gap-2 bg-[#1d4ed8] hover:bg-[#2563eb] text-white text-[13px] font-semibold px-4 py-2 rounded-full transition cursor-pointer"
+          >
+            <SquarePen className="w-4 h-4" />
+            <span>Compose</span>
+          </button>
 
-      {/* Compose */}
-      <button
-        onClick={onCompose}
-        className="flex items-center gap-2 px-5 py-2 bg-[#2563EB] hover:bg-blue-700 text-white text-sm font-medium rounded-full shadow-sm transition-all"
-      >
-        <Edit3 className="w-3.5 h-3.5" />
-        Compose
-      </button>
+          <button
+            onClick={() => setShowProfile(v => !v)}
+            className="w-8 h-8 rounded-full bg-[#1d4ed8] hover:bg-[#2563eb] text-white text-xs font-semibold flex items-center justify-center transition cursor-pointer"
+          >
+            {user?.name?.charAt(0).toUpperCase() || 'U'}
+          </button>
 
-      {/* Profile avatar */}
-      <div className="relative flex-shrink-0">
-        <button
-          onClick={() => setShowProfile(v => !v)}
-          className="w-9 h-9 bg-blue-600 hover:bg-blue-700 rounded-full flex items-center justify-center text-white text-sm font-bold transition-all"
-        >
-          {user?.name?.charAt(0).toUpperCase() || 'U'}
-        </button>
-
-        {showProfile && (
-          <>
-            <div className="fixed inset-0 z-40" onClick={() => setShowProfile(false)} />
-            <div className="absolute right-0 top-full mt-2 w-60 bg-white rounded-2xl shadow-xl border border-[#E5E7EB] py-1 z-50">
-              <div className="px-4 py-3 border-b border-[#E5E7EB]">
-                <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold flex-shrink-0">
+          {showProfile && (
+            <>
+              <div className="fixed inset-0 z-40" onClick={() => setShowProfile(false)} />
+              <div className="absolute right-0 top-11 w-64 bg-white rounded-2xl border border-[#e5e7eb] shadow-lg p-3 z-50">
+                <div className="flex items-center gap-3 pb-3 border-b border-[#e5e7eb]">
+                  <div className="w-9 h-9 rounded-full bg-[#1d4ed8] text-white text-xs font-semibold flex items-center justify-center shrink-0">
                     {user?.name?.charAt(0).toUpperCase() || 'U'}
                   </div>
                   <div className="min-w-0">
-                    <p className="text-sm font-semibold text-[#202124] truncate">{user?.name || 'User'}</p>
-                    <p className="text-xs text-[#707782] truncate">{user?.email || ''}</p>
+                    <p className="text-[13px] font-semibold text-gray-900 truncate">{user?.name || 'User'}</p>
+                    <p className="text-[11px] text-gray-500 truncate">{user?.email || ''}</p>
                   </div>
                 </div>
+                <div className="pt-2 space-y-1 text-xs">
+                  <button
+                    onClick={() => { setShowProfile(false); onShowSettings() }}
+                    className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-gray-700 hover:bg-gray-100 transition cursor-pointer text-left"
+                  >
+                    <ShieldCheck className="w-3.5 h-3.5 text-[#1d4ed8]" />
+                    <span>Workspace &amp; Security</span>
+                  </button>
+                  <button
+                    onClick={() => { setShowProfile(false); onShowSettings() }}
+                    className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-gray-700 hover:bg-gray-100 transition cursor-pointer text-left"
+                  >
+                    <Settings className="w-3.5 h-3.5 text-gray-500" />
+                    <span>Settings</span>
+                  </button>
+                  <div className="border-t border-[#e5e7eb] my-1" />
+                  <button
+                    onClick={() => { setShowProfile(false); onLogout() }}
+                    className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-red-600 hover:bg-red-50 transition cursor-pointer text-left"
+                  >
+                    <LogOut className="w-3.5 h-3.5" />
+                    <span>Sign out</span>
+                  </button>
+                </div>
               </div>
-              <button
-                onClick={() => { setShowProfile(false); onShowSettings() }}
-                className="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-[#202124] hover:bg-[#F5F7FA] transition-colors"
-              >
-                <Settings className="w-4 h-4 text-[#707782]" />
-                Settings
-              </button>
-              <div className="border-t border-[#E5E7EB] my-1" />
-              <button
-                onClick={() => { setShowProfile(false); onLogout() }}
-                className="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-red-600 hover:bg-red-50 transition-colors"
-              >
-                <LogOut className="w-4 h-4" />
-                Logout
-              </button>
-            </div>
-          </>
-        )}
+            </>
+          )}
+        </div>
       </div>
     </div>
   )
