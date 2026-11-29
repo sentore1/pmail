@@ -119,7 +119,7 @@ function Sidebar({
       <div className="border-t border-[#e5e7eb] bg-gray-50/50 rounded-b-2xl">
         {/* Icon row */}
         <div className="px-2.5 py-2 border-t border-[#e5e7eb]/70 flex items-center justify-between gap-1 relative">
-          <button onClick={onShowInbox} title="Mail" className="p-1.5 rounded-lg text-[#1d4ed8] bg-[#eff6ff] transition cursor-pointer">
+          <button onClick={onShowInbox} title="Mail" className="p-1.5 rounded-lg text-gray-700 bg-gray-100 transition cursor-pointer">
             <Mail className="w-4 h-4" />
           </button>
           <button onClick={() => onNavigate('contacts')} title="Contacts" className="p-1.5 rounded-lg text-gray-500 hover:text-gray-900 hover:bg-gray-100 transition cursor-pointer">
@@ -137,7 +137,7 @@ function Sidebar({
             <button
               onClick={() => setShowProfileMenu(v => !v)}
               title={user?.name || 'Profile'}
-              className="w-7 h-7 bg-[#1d4ed8] hover:bg-[#2563eb] rounded-full flex items-center justify-center text-white text-xs font-bold transition cursor-pointer"
+              className="w-7 h-7 bg-[#0083FF] hover:bg-[#006ee0] rounded-full flex items-center justify-center text-white text-xs font-bold transition cursor-pointer"
             >
               {user?.name?.charAt(0).toUpperCase() || 'U'}
             </button>
@@ -148,7 +148,7 @@ function Sidebar({
                 <div className="absolute bottom-full right-0 mb-2 w-56 bg-white rounded-2xl border border-[#e5e7eb] shadow-lg py-1 z-50">
                   <div className="px-3 py-2.5 border-b border-[#e5e7eb]">
                     <div className="flex items-center gap-2.5">
-                      <div className="w-8 h-8 bg-[#1d4ed8] rounded-full flex items-center justify-center text-white text-xs font-bold flex-shrink-0">
+                      <div className="w-8 h-8 bg-[#0083FF] rounded-full flex items-center justify-center text-white text-xs font-bold flex-shrink-0">
                         {user?.name?.charAt(0).toUpperCase() || 'U'}
                       </div>
                       <div className="min-w-0">

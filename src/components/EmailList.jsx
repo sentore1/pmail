@@ -189,16 +189,16 @@ function EmailList({
                     key={id}
                     onClick={() => handleTabChange(id)}
                     className={`relative pb-2.5 text-[13px] transition cursor-pointer ${
-                      active ? 'font-semibold text-[#1d4ed8]' : 'font-medium text-gray-500 hover:text-gray-900'
+                      active ? 'font-semibold text-[#0083FF]' : 'font-medium text-gray-500 hover:text-gray-900'
                     }`}
                   >
                     <span className="flex items-center gap-1.5">
                       {label}
                       {badge > 0 && (
-                        <span className={`text-xs font-bold ${active ? 'text-[#1d4ed8]' : 'text-gray-400'}`}>{badge}</span>
+                        <span className={`text-xs font-bold ${active ? 'text-[#0083FF]' : 'text-gray-400'}`}>{badge}</span>
                       )}
                     </span>
-                    {active && <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#1d4ed8] rounded-full" />}
+                    {active && <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#0083FF] rounded-full" />}
                   </button>
                 )
               })}
@@ -210,7 +210,7 @@ function EmailList({
               <button
                 ref={filterBtnRef}
                 onClick={() => setShowFilterMenu(v => !v)}
-                className={`p-1.5 rounded-lg transition cursor-pointer ${readFilter !== 'all' ? 'bg-[#eff6ff] text-[#1d4ed8]' : 'text-gray-500 hover:text-gray-900 hover:bg-gray-100'}`}
+                className={`p-1.5 rounded-lg transition cursor-pointer ${readFilter !== 'all' ? 'bg-[#eff6ff] text-[#0083FF]' : 'text-gray-500 hover:text-gray-900 hover:bg-gray-100'}`}
                 title="Filter"
               >
                 <Filter className="w-3.5 h-3.5" />
@@ -226,14 +226,14 @@ function EmailList({
                       key={opt.value}
                       onClick={() => { setReadFilter(opt.value); setShowFilterMenu(false) }}
                       className={`w-full flex items-center justify-between px-3 py-2 text-sm transition hover:bg-gray-50 ${
-                        readFilter === opt.value ? 'text-[#1d4ed8] font-semibold' : 'text-gray-700'
+                        readFilter === opt.value ? 'text-[#0083FF] font-semibold' : 'text-gray-700'
                       }`}
                     >
                       <div>
                         <p className="leading-tight">{opt.label}</p>
                         <p className="text-[10px] text-gray-400 font-normal">{opt.desc}</p>
                       </div>
-                      {readFilter === opt.value && <Check className="w-3.5 h-3.5 text-[#1d4ed8] shrink-0" />}
+                      {readFilter === opt.value && <Check className="w-3.5 h-3.5 text-[#0083FF] shrink-0" />}
                     </button>
                   ))}
                 </div>
@@ -249,7 +249,7 @@ function EmailList({
                   key={tab}
                   onClick={() => handleKnoccTabChange(tab)}
                   className={`px-2.5 py-1 rounded-full text-xs font-semibold transition cursor-pointer flex items-center gap-1 ${
-                    knoccTab === tab ? 'bg-[#1d4ed8] text-white' : 'text-gray-500 hover:bg-gray-100'
+                    knoccTab === tab ? 'bg-[#0083FF] text-white' : 'text-gray-500 hover:bg-gray-100'
                   }`}
                 >
                   {dot && <div className={`w-2 h-2 ${dot} rounded-full`} />}
@@ -269,7 +269,7 @@ function EmailList({
               type="checkbox"
               checked={allSelected}
               onChange={toggleSelectAll}
-              className="w-3.5 h-3.5 rounded border-gray-300 accent-[#1d4ed8] cursor-pointer"
+              className="w-3.5 h-3.5 rounded border-gray-300 accent-[#0083FF] cursor-pointer"
             />
             {someSelected ? (
               <div className="flex items-center gap-1.5">
@@ -292,7 +292,7 @@ function EmailList({
                     onClick={() => setReadFilter(f)}
                     className={`px-3 py-1 rounded-full text-xs font-medium transition cursor-pointer ${
                       readFilter === f
-                        ? 'bg-[#1d4ed8] text-white font-semibold'
+                        ? 'bg-[#0083FF] text-white font-semibold'
                         : 'text-gray-600 hover:bg-gray-100'
                     }`}
                   >
@@ -319,7 +319,7 @@ function EmailList({
               key={person.id}
               onClick={() => onSelectEmail(person)}
               className={`flex items-center gap-3 px-3 py-2.5 rounded-xl cursor-pointer transition border border-transparent mt-1 ${
-                selectedEmail?.id === person.id ? 'bg-[#eff6ff]/80 border-[#dbeafe]' : 'hover:bg-gray-50'
+                selectedEmail?.id === person.id ? 'bg-gray-100 border-gray-200' : 'hover:bg-gray-50'
               }`}
             >
               <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 text-white text-xs font-bold ${getAvatarColor(person.name || person.email)}`}>
@@ -330,7 +330,7 @@ function EmailList({
                 <p className="text-xs text-gray-500 truncate">{person.email}</p>
               </div>
               {viewType === 'blocked' && <span className="text-xs text-red-500">Blocked</span>}
-              {viewType === 'contacts' && person.verified && <span className="text-xs text-[#1d4ed8]">✓</span>}
+              {viewType === 'contacts' && person.verified && <span className="text-xs text-[#0083FF]">✓</span>}
             </div>
           ))
         )}
@@ -352,10 +352,10 @@ function EmailList({
                 key={email.id}
                 onClick={() => onSelectEmail(email)}
                 className={`relative flex items-start gap-2.5 px-3 py-2.5 rounded-xl cursor-pointer transition border mt-1 ${
-                  active ? 'bg-[#eff6ff]/80 border-[#dbeafe]' : 'border-transparent hover:bg-gray-50'
+                  active ? 'bg-gray-100 border-gray-200' : 'border-transparent hover:bg-gray-50'
                 }`}
               >
-                {active && <span className="absolute left-0 top-2.5 bottom-2.5 w-[3px] rounded-r-full bg-[#1d4ed8]" />}
+                {active && <span className="absolute left-0 top-2.5 bottom-2.5 w-[3px] rounded-r-full bg-[#0083FF]" />}
                 <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold text-white ${getAvatarColor(senderName)}`}>
                   {getInitials(senderName)}
                 </div>
@@ -426,13 +426,13 @@ function EmailList({
                       onClick={() => onSelectEmail(thread)}
                       className={`relative flex items-start gap-2.5 px-3 py-2.5 rounded-xl cursor-pointer transition group border mb-1 ${
                         active
-                          ? 'bg-[#eff6ff]/80 border-[#dbeafe]'
+                          ? 'bg-gray-100 border-gray-200'
                           : isChecked
                           ? 'bg-blue-50/50 border-transparent'
                           : 'border-transparent hover:bg-gray-50'
                       }`}
                     >
-                      {active && <span className="absolute left-0 top-2.5 bottom-2.5 w-[3px] rounded-r-full bg-[#1d4ed8]" />}
+                      {active && <span className="absolute left-0 top-2.5 bottom-2.5 w-[3px] rounded-r-full bg-[#0083FF]" />}
 
                       {/* Checkbox */}
                       <div className="shrink-0 w-3.5 mt-2.5" onClick={(e) => toggleSelect(e, thread.id)}>
@@ -440,7 +440,7 @@ function EmailList({
                           type="checkbox"
                           checked={isChecked}
                           onChange={() => {}}
-                          className="w-3.5 h-3.5 rounded border-gray-300 accent-[#1d4ed8] cursor-pointer opacity-0 group-hover:opacity-100 transition-opacity"
+                          className="w-3.5 h-3.5 rounded border-gray-300 accent-[#0083FF] cursor-pointer opacity-0 group-hover:opacity-100 transition-opacity"
                         />
                       </div>
 
@@ -468,7 +468,7 @@ function EmailList({
                         </div>
 
                         <div className="flex items-center gap-1.5 mb-0.5">
-                          {isUnread && <div className="w-1.5 h-1.5 bg-[#1d4ed8] rounded-full shrink-0" />}
+                          {isUnread && <div className="w-1.5 h-1.5 bg-[#0083FF] rounded-full shrink-0" />}
                           <p className={`text-xs truncate ${isUnread ? 'font-semibold text-gray-900' : 'text-gray-700'}`}>
                             {subjectText}
                           </p>
