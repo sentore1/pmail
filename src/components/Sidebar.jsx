@@ -25,17 +25,17 @@ function Sidebar({
         onClick={onClick || (() => onNavigate(view))}
         className={`w-full flex items-center justify-between px-3.5 py-2 rounded-full text-[13px] transition cursor-pointer ${
           active
-            ? 'bg-[#eff6ff] text-[#1d4ed8] font-semibold'
+            ? 'bg-gray-100 text-gray-900 font-semibold'
             : 'text-gray-700 font-medium hover:bg-gray-100/80'
         }`}
       >
         <span className="flex items-center gap-3">
-          <Icon className={`w-4 h-4 ${active ? 'text-[#1d4ed8]' : 'text-gray-500'}`} />
+          <Icon className={`w-4 h-4 ${active ? 'text-gray-700' : 'text-gray-500'}`} />
           <span>{label}</span>
         </span>
         {badge > 0 && (
           <span className={`tabular-nums text-[11px] font-medium px-2 py-0.5 rounded-full ${
-            active ? 'text-[#1d4ed8] font-semibold' : 'text-gray-500 bg-gray-100'
+            active ? 'text-gray-700 font-semibold' : 'text-gray-500 bg-gray-100'
           }`}>
             {badge}
           </span>
@@ -50,10 +50,10 @@ function Sidebar({
       <button
         onClick={onClick || (() => onNavigate(view))}
         className={`w-full flex items-center gap-2.5 px-3 py-1.5 rounded-full text-xs font-medium transition cursor-pointer ${
-          active ? 'bg-[#eff6ff] text-[#1d4ed8]' : 'text-gray-600 hover:bg-gray-100/80'
+          active ? 'bg-gray-100 text-gray-900' : 'text-gray-600 hover:bg-gray-100/80'
         }`}
       >
-        <Icon className={`w-3.5 h-3.5 ${active ? 'text-[#1d4ed8]' : 'text-gray-400'}`} />
+        <Icon className={`w-3.5 h-3.5 ${active ? 'text-gray-700' : 'text-gray-400'}`} />
         <span>{label}</span>
       </button>
     )
@@ -62,12 +62,6 @@ function Sidebar({
   return (
     <div className="w-[240px] shrink-0 bg-white rounded-2xl border border-[#e5e7eb] shadow-[0_1px_2px_rgba(15,23,42,0.03),0_1px_3px_rgba(15,23,42,0.02)] flex flex-col justify-between self-stretch">
       <div className="p-3.5 space-y-3 overflow-y-auto flex-1">
-        {/* Logo */}
-        <div className="flex items-center gap-2 px-1 pb-1">
-          <img src="/pryro logo.png" alt="pryro" className="h-6 w-auto object-contain" />
-          <span className="text-[15px] font-semibold tracking-tight text-gray-900">Pmail</span>
-        </div>
-
         {/* Write button */}
         <button
           onClick={onCompose}
@@ -123,17 +117,6 @@ function Sidebar({
 
       {/* Footer */}
       <div className="border-t border-[#e5e7eb] bg-gray-50/50 rounded-b-2xl">
-        {/* Storage bar */}
-        <div className="px-3.5 pt-2.5 pb-2">
-          <div className="flex items-center justify-between text-[11px] mb-1">
-            <span className="font-medium text-gray-500">Storage</span>
-            <span className="tabular-nums font-medium text-gray-700">4.2 GB of 15 GB</span>
-          </div>
-          <div className="w-full h-1.5 bg-gray-200 rounded-full overflow-hidden">
-            <div className="h-full w-[28%] bg-[#1d4ed8] rounded-full" />
-          </div>
-        </div>
-
         {/* Icon row */}
         <div className="px-2.5 py-2 border-t border-[#e5e7eb]/70 flex items-center justify-between gap-1 relative">
           <button onClick={onShowInbox} title="Mail" className="p-1.5 rounded-lg text-[#1d4ed8] bg-[#eff6ff] transition cursor-pointer">
