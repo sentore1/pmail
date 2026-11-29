@@ -29,8 +29,9 @@ const pollUser = async (user) => {
     auth: { user: user.email, pass: password },
     logger: false,
     tls: { rejectUnauthorized: false },
-    greetingTimeout: 60000,
-    socketTimeout: 0,
+    greetingTimeout: 30000,
+    socketTimeout: 120000,
+    connectionTimeout: 30000,
   });
 
   try {
