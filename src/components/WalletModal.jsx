@@ -96,8 +96,17 @@ function WalletModal({ onClose, user }) {
           setError('MoMo payment failed. Please try again.')
           setMomoReference(null)
           setCheckingMomo(false)
+        } else if (res.status === 'NOT_FOUND') {
+          setError('Payment reference not found on MTN. Please try again.')
+          setMomoReference(null)
+          setCheckingMomo(false)
         }
-      } catch (err) { console.error('MoMo poll error:', err) }
+      } catch (err) {
+        console.error('MoMo poll error:', err)
+        setError('Lost connection while checking payment. Please refresh and try again.')
+        setMomoReference(null)
+        setCheckingMomo(false)
+      }
     }, 4000)
     return () => clearInterval(interval)
   }, [momoReference, checkingMomo])

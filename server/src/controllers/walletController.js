@@ -216,7 +216,12 @@ export const checkMomoPayment = async (req, res) => {
 
     res.json({ status: 'SUCCESSFUL', walletBalance: user.walletBalance, depositAmount, feeAmount });
   } catch (err) {
-    console.error('MoMo check error:', JSON.stringify(err?.response?.data || err.message, null, 2));
+    const errData = err?.response?.data;
+    // MTN 404 — referenceId doesn't exist on their side (stale or never created)
+    if (err?.response?.status === 404 || errData?.code === 'RESOURCE_NOT_FOUND') {
+      return res.json({ status: 'NOT_FOUND', reason: 'Payment reference not found on MTN. It may have expired or was never created.' });
+    }
+    console.error('MoMo check error:', JSON.stringify(errData || err.message, null, 2));
     res.status(500).json({ error: 'Failed to check MoMo payment status' });
   }
 };
