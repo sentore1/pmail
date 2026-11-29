@@ -4,7 +4,7 @@ import prisma from '../utils/prisma.js';
 import { decryptSmtpPassword } from './emailService.js';
 
 const IMAP_HOST   = process.env.MAILCOW_IMAP_HOST || process.env.MAILCOW_SMTP_HOST || 'mail.pryro.com';
-const IMAP_PORT   = parseInt(process.env.MAILCOW_IMAP_PORT || '143', 10);
+const IMAP_PORT   = parseInt(process.env.MAILCOW_IMAP_PORT || '993', 10);
 const IMAP_SECURE = IMAP_PORT === 993;
 const IMAP_TLS    = IMAP_PORT === 993;
 const MAIL_DOMAIN = process.env.MAIL_DOMAIN || 'pryro.com';
@@ -29,10 +29,10 @@ const pollUser = async (user) => {
     secure: IMAP_SECURE,
     auth: { user: user.email, pass: password },
     logger: false,
-    tls: { rejectUnauthorized: false },
-    greetingTimeout: 30000,
-    socketTimeout: 120000,
-    connectionTimeout: 30000,
+    tls: { rejectUnauthorized: false, minVersion: 'TLSv1' },
+    greetingTimeout: 60000,
+    socketTimeout: 300000,
+    connectionTimeout: 60000,
     disableAutoIdle: true,
     ...(IMAP_TLS ? {} : { requireTLS: false }),
   });
