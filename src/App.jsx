@@ -74,6 +74,18 @@ function App() {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isAuthenticated, currentView, inboxView, knoccFilter])
 
+  // ── Auto-refresh inbox every 15 seconds to pick up new IMAP-imported emails ─
+  useEffect(() => {
+    if (!isAuthenticated) return
+    if (currentView !== 'inbox') return
+    const timer = setInterval(() => {
+      if (inboxView === 'inbox') {
+        emailAPI.getInbox().then((r) => setEmails(r.emails || [])).catch(() => {})
+      }
+    }, 15000)
+    return () => clearInterval(timer)
+  }, [isAuthenticated, currentView, inboxView])
+
   // ── Data fetcher ───────────────────────────────────────────────────────────
   const loadData = async () => {
     try {

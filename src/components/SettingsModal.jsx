@@ -91,7 +91,7 @@ function SettingsModal({ onClose, user, onLogout, onUpdate, onShowInvite }) {
         {/* Header */}
         <div className="flex items-center justify-between p-6 border-b border-gray-200">
           <div>
-            <h2 className="text-xl font-semibold text-white bg-orange-500 px-3 py-1 rounded-md inline-block">Knocc Settings</h2>
+            <h2 className="text-xl font-semibold text-gray-800">Knocc Settings</h2>
             <p className="text-sm text-gray-500 mt-1">Configure how others can contact you</p>
           </div>
           <button
@@ -360,9 +360,9 @@ function SettingsModal({ onClose, user, onLogout, onUpdate, onShowInvite }) {
               </h3>
 
               <div className="ml-7 space-y-4">
-                <div className="bg-blue-50 border border-blue-100 rounded-lg p-4">
-                  <p className="text-sm text-blue-900 font-medium mb-1">Charge external senders to reach your inbox</p>
-                  <p className="text-xs text-blue-700">
+                <div className="bg-orange-50 border border-orange-200 rounded-lg p-4">
+                  <p className="text-sm text-orange-900 font-medium mb-1">Charge external senders to reach your inbox</p>
+                  <p className="text-xs text-orange-700">
                     When someone who doesn't use Pryro emails you, they must pay this fee
                     before their message is delivered. If you accept the message, the fee is
                     credited to your wallet. If you decline, they are refunded.
