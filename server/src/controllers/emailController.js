@@ -156,11 +156,27 @@ export const sendEmail = async (req, res) => {
     }
 
     // ── Handle external recipients via pay-to-reply (SMTP) ──────────────────
-    const externalToRecipients = externalRecipients.filter((r) => r.type === 'TO');
+    const externalToRecipients  = externalRecipients.filter((r) => r.type === 'TO');
+    const externalCcRecipients  = externalRecipients.filter((r) => r.type === 'CC');
+    const externalBccRecipients = externalRecipients.filter((r) => r.type === 'BCC');
 
-    if (externalToRecipients.length > 0) {
+    // If no TO recipient was resolved at all (neither internal nor external), abort
+    const resolvedTo = recipientRows.filter((r) => r.type === 'TO');
+    if (resolvedTo.length === 0 && externalToRecipients.length === 0) {
+      // Clean up the orphaned email record
+      await prisma.email.delete({ where: { id: email.id } });
+      return res.status(422).json({
+        error: 'None of the recipients are registered on Pmail',
+        unknownRecipients: unknownEmails,
+      });
+    }
+
+    if (externalToRecipients.length > 0 || externalCcRecipients.length > 0 || externalBccRecipients.length > 0) {
       const replyUrlBase = `${CLIENT_URL}/?reply=`;
 
+      // Create a pay-to-reply invitation and send the email for each external TO recipient.
+      // CC and BCC recipients receive the same message via SMTP headers but do not
+      // get their own invitation (only the TO recipient can trigger a paid reply).
       for (const ext of externalToRecipients) {
         const replyToken = generateReplyToken();
 
@@ -175,10 +191,11 @@ export const sendEmail = async (req, res) => {
           },
         });
 
-        // Send the actual email to the external address via SMTP
         try {
           await sendExternalEmail({
             to: ext.email,
+            cc:  externalCcRecipients.map((r) => r.email),
+            bcc: externalBccRecipients.map((r) => r.email),
             senderName,
             senderUsername,
             senderSmtpPassword,
@@ -193,17 +210,34 @@ export const sendEmail = async (req, res) => {
           // but we don't fail the whole request.
         }
       }
-    }
 
-    // If no TO recipient was resolved at all (neither internal nor external), abort
-    const resolvedTo = recipientRows.filter((r) => r.type === 'TO');
-    if (resolvedTo.length === 0 && externalToRecipients.length === 0) {
-      // Clean up the orphaned email record
-      await prisma.email.delete({ where: { id: email.id } });
-      return res.status(422).json({
-        error: 'None of the recipients are registered on Pmail',
-        unknownRecipients: unknownEmails,
-      });
+      // If there are only external CC/BCC recipients (no external TO), send a single
+      // email addressed to those recipients without a reply token.
+      if (externalToRecipients.length === 0 && (externalCcRecipients.length > 0 || externalBccRecipients.length > 0)) {
+        const [firstCc, ...restCc] = externalCcRecipients.map((r) => r.email);
+        const toAddr = firstCc || externalBccRecipients[0].email;
+        const remainingCc = firstCc ? restCc : [];
+        const bccAddrs = firstCc
+          ? externalBccRecipients.map((r) => r.email)
+          : externalBccRecipients.slice(1).map((r) => r.email);
+
+        try {
+          await sendExternalEmail({
+            to: toAddr,
+            cc:  remainingCc,
+            bcc: bccAddrs,
+            senderName,
+            senderUsername,
+            senderSmtpPassword,
+            subject,
+            body: body || '',
+            replyUrl: `${replyUrlBase}`,
+            replyFee: 0,
+          });
+        } catch (emailErr) {
+          console.error(`Failed to send external email to CC/BCC recipients:`, emailErr.message);
+        }
+      }
     }
 
     // Refresh lastEmailAt for contact records between sender and each TO/CC recipient
@@ -220,13 +254,12 @@ export const sendEmail = async (req, res) => {
       });
     }
 
+    const allExternalEmails = externalRecipients.map((r) => r.email);
     res.status(201).json({
       message: 'Email sent successfully',
       email,
       unknownRecipients: unknownEmails.length > 0 ? unknownEmails : undefined,
-      externalRecipients: externalToRecipients.length > 0
-        ? externalToRecipients.map((r) => r.email)
-        : undefined,
+      externalRecipients: allExternalEmails.length > 0 ? allExternalEmails : undefined,
     });
   } catch (error) {
     console.error('Send email error:', error);

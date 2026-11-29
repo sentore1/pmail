@@ -187,8 +187,13 @@ export const checkMomoPayment = async (req, res) => {
       where: { userId, description: { contains: `MoMo pending:${referenceId}` } },
     });
     const parts = pending?.description?.split(':') || [];
-    const depositAmount = parseFloat(parts[2]) || parseFloat(data.amount);
+    const depositAmount = parseFloat(parts[2]) || parseFloat(data.amount) || 0;
     const feeAmount = parseFloat(parts[3]) || 0;
+
+    if (!depositAmount || depositAmount <= 0) {
+      console.error(`MoMo check: could not resolve deposit amount for ref ${referenceId}. pending=${pending?.description}, data.amount=${data.amount}`);
+      return res.status(400).json({ error: 'Could not determine deposit amount for this payment' });
+    }
 
     const [user] = await prisma.$transaction([
       prisma.user.update({
@@ -211,7 +216,7 @@ export const checkMomoPayment = async (req, res) => {
 
     res.json({ status: 'SUCCESSFUL', walletBalance: user.walletBalance, depositAmount, feeAmount });
   } catch (err) {
-    console.error('MoMo check error:', err?.response?.data || err.message);
+    console.error('MoMo check error:', JSON.stringify(err?.response?.data || err.message, null, 2));
     res.status(500).json({ error: 'Failed to check MoMo payment status' });
   }
 };

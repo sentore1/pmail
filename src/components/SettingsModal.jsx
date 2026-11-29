@@ -91,7 +91,7 @@ function SettingsModal({ onClose, user, onLogout, onUpdate, onShowInvite }) {
         {/* Header */}
         <div className="flex items-center justify-between p-6 border-b border-gray-200">
           <div>
-            <h2 className="text-xl font-semibold text-gray-800">Knocc Settings</h2>
+            <h2 className="text-xl font-semibold text-white bg-orange-500 px-3 py-1 rounded-md inline-block">Knocc Settings</h2>
             <p className="text-sm text-gray-500 mt-1">Configure how others can contact you</p>
           </div>
           <button

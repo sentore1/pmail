@@ -133,19 +133,23 @@ const buildOutboundHtml = ({ senderName, subject, body, replyUrl, replyFee }) =>
  * @param {number} params.replyFee     — fee required to reply (0 = free)
  * @returns {object} — Nodemailer info (includes `messageId` and, for Ethereal, `previewUrl`)
  */
-export const sendExternalEmail = async ({ to, senderName, senderUsername, senderSmtpPassword, subject, body, replyUrl, replyFee }) => {
+export const sendExternalEmail = async ({ to, cc = [], bcc = [], senderName, senderUsername, senderSmtpPassword, subject, body, replyUrl, replyFee }) => {
   const mailDomain      = MAIL_DOMAIN;
   const senderEmail     = `${senderUsername.toLowerCase()}@${mailDomain}`;
   const transport       = createUserTransporter(senderEmail, senderSmtpPassword);
 
-  const info = await transport.sendMail({
+  const mailOptions = {
     from:    `"${senderName}" <${senderEmail}>`,
     replyTo: `"${senderName}" <${senderEmail}>`,
     to,
     subject,
     html:  buildOutboundHtml({ senderName, subject, body, replyUrl, replyFee }),
     text:  `You received a message from ${senderName} via Pmail.\n\nSubject: ${subject}\n\nTo reply, visit: ${replyUrl}${replyFee > 0 ? `\n\nA fee of $${replyFee.toFixed(2)} is required to reply.` : ''}`,
-  });
+  };
+  if (cc.length > 0)  mailOptions.cc  = cc.join(', ');
+  if (bcc.length > 0) mailOptions.bcc = bcc.join(', ');
+
+  const info = await transport.sendMail(mailOptions);
 
   if (etherealInfo) console.log(`📧 Ethereal preview: ${nodemailer.getTestMessageUrl(info)}`);
 
