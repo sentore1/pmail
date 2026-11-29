@@ -10,9 +10,9 @@ function TopBar({ user, onCompose, onShowSettings, onLogout, searchQuery, onSear
     <div className="sticky top-0 z-20 px-3 sm:px-5 pt-3 pb-2" style={{ background: '#f3f4f6' }}>
       <div className="bg-white rounded-2xl border border-[#e5e7eb] shadow-[0_1px_2px_rgba(15,23,42,0.03),0_1px_3px_rgba(15,23,42,0.02)] px-3 sm:px-4 py-2 flex items-center justify-between gap-3">
 
-        {/* Left: logo wordmark */}
+        {/* Left: logo */}
         <div className="flex items-center gap-2 shrink-0">
-          <span className="bg-[#1d4ed8] text-white font-bold text-xs tracking-tight px-2.5 py-1 rounded-lg">pryro</span>
+          <img src="/pryro logo.png" alt="pryro" className="h-6 w-auto object-contain" />
           <span className="text-[16px] font-semibold tracking-tight text-gray-900">Pmail</span>
         </div>
 

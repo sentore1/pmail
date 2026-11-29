@@ -64,8 +64,7 @@ function Sidebar({
       <div className="p-3.5 space-y-3 overflow-y-auto flex-1">
         {/* Logo */}
         <div className="flex items-center gap-2 px-1 pb-1">
-          <img src="/pryro logo.png" alt="pryro" className="h-5 w-auto object-contain" onError={e => e.target.style.display='none'} />
-          <span className="bg-[#1d4ed8] text-white font-bold text-xs tracking-tight px-2.5 py-1 rounded-lg">pryro</span>
+          <img src="/pryro logo.png" alt="pryro" className="h-6 w-auto object-contain" />
           <span className="text-[15px] font-semibold tracking-tight text-gray-900">Pmail</span>
         </div>
 
